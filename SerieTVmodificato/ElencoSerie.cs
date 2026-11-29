@@ -19,21 +19,115 @@ namespace SerieTVmodificato
         public SerieTV[] Serie
         {
             get { return _serie; }
-            set { _serie = value; }
         }
+
         public int Dim
         {
             get { return _dim; }
-            set { _dim = value; }
-        }
 
+            /* can be better with private set*/
+            set {
+                    if(value >= 0 && value < 10)
+                        _dim = value;
+                else
+                    throw new Exception("valore non consentito");
+            }
+        }
+            
         //COSTRUTTORI
-        public ELencoSerie()
+        public ELencoSerie()    
         {
-            Serie = new SerieTV[10];
+            _serie = new SerieTV[10];
             Dim = 0;
         }
+
+        //METODI
+
+        //AGGIUNGI USANDO OGGETTO PRONTO
+        public void AggiungiSerie(SerieTV obj)
+        {
+            if (_dim < _serie.Length)
+            {
+                _serie[_dim] = obj;
+                _dim++;
+            }
+            else
+            {
+                throw new Exception("Elenco pieno");
+            }
+        }
+
+        
+        //RICERCA USANDO NOME
+        public int RicercaSerie(string nome)
+        {
+            int result = -1;
+            for (int i = 0; i < _dim; i++)
+            {
+                if (_serie[i].Nome == nome)
+                {
+                    result = i;
+                }
+            }
+            return result;
+        }
+
+        //RICERCA USANDO PARAMETRI DELL'OGGETTO
+        public void AggiungiSerie(string nome, int episodi, int voto)
+        {
+            
+            if (_dim < _serie.Length)
+            {
+                _serie[_dim] = new SerieTV(nome, episodi, voto);
+                _dim++;
+            }
+            else
+            {
+                throw new Exception("Elenco pieno");
+            }
+        }
+
+        public string VisualizzaSerie()
+        {
+            string result = "";
+            for (int i = 0; i < _dim; i++)
+            {
+                result += _serie[i].ToString() + "\n";
+            }
+            return result;
+        }
+
+        public void ModificaSerie(string nome, SerieTV obj)
+        {
+            int pos = RicercaSerie(nome);//con nome cerco la posizione della serie da modificare
+            if (pos != -1)
+            {
+                //modifica usando oggetto obj passato come parametro gia con i nuovi valori
+                _serie[pos].Nome = obj.Nome;
+                _serie[pos].Episodi = obj.Episodi;
+                _serie[pos].Voto = obj.Voto;
+            }
+        }
+
+        public void EliminaSerie(string nome)
+        {
+            //ricerca la posizione della serie da eliminare
+            int pos = RicercaSerie(nome);
+
+            if (pos != -1)
+            {
+                //partendo dalla posizione della serie da eliminare, sposto tutte le serie successive di una posizione indietro
+                for (int i = pos; i < _dim - 1; i++)
+                {
+                    _serie[i] = _serie[i + 1];
+                }
+                _dim--;
+            }
+        }
+
+
+
     }
-    
+
 
 }
