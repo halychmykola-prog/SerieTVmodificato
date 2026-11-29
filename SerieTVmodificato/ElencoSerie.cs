@@ -125,6 +125,40 @@ namespace SerieTVmodificato
             }
         }
 
+        //RICERCA DELLA SERIE CON IL VOTO PIU' ALTO
+        public int SerieVotoMax()
+        {
+            int max = 0;//default prima serie con voto massimo
+            for (int i = 1; i < _dim; i++)
+            {
+                if (_serie[i].Voto > _serie[max].Voto)
+                {
+                    max = i;
+                }
+            }
+            return max;
+        }
+
+        public float MediaVoti()
+        {
+            if (_dim == 0)
+            {
+                return 0;
+            }
+            else
+            {
+                float somma = 0;
+                for (int i = 0; i < _dim; i++)
+                {
+                    somma += _serie[i].Voto;
+                }
+                return somma / _dim;
+
+            }
+
+            
+        }
+
 
 
     }
