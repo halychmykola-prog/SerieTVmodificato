@@ -139,6 +139,7 @@ namespace SerieTVmodificato
             return max;
         }
 
+        //--------------------CERCO MEDIA-------------------------\\
         public float MediaVoti()
         {
             if (_dim == 0)

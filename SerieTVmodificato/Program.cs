@@ -8,6 +8,7 @@ namespace SerieTVmodificato
 {
     internal class Program
     {
+        /*
         //RICERCA
         static int ricerca(string nome, SerieTV[] obj, int dim)
         {
@@ -18,7 +19,9 @@ namespace SerieTVmodificato
             }
             return -1;
         }
+        */
 
+        /*
         //AGGIUNGI
         static void AggiungiSerie(SerieTV[] serie, ref int dim, SerieTV obj)
         {
@@ -28,7 +31,9 @@ namespace SerieTVmodificato
             serie[dim].Voto = obj.Voto;
             dim++;
         }
+        */
 
+        /*
         //VISUALIZZA
         static string VisualizzaSerie(SerieTV[] obj, int dim)
         {
@@ -39,7 +44,9 @@ namespace SerieTVmodificato
             }
             return result;
         }
+        */
 
+        /*
         //MODIFICA
         static void ModificaSerie(SerieTV[] serie, int dim, int pos, SerieTV obj)
         {
@@ -50,9 +57,10 @@ namespace SerieTVmodificato
                 serie[pos].Voto = obj.Voto;
             }
         }
+        */
 
+        /*
         //ELIMINA
-
         static void EliminaSerie(SerieTV[] serie, ref int dim, string nome)
         {
             int pos = ricerca(nome, serie, dim);
@@ -65,15 +73,20 @@ namespace SerieTVmodificato
                 dim--;
             }
         }
+        */
+
 
         static void Main(string[] args)
         {
+            //ASEGNNAZIONE VARIABILI
 
-            int scelta;
-            SerieTV[] serie = new SerieTV[10];//istanziamento dell'array di oggetti
-            SerieTV serie_mod = new SerieTV();//istanziamento dell'oggetto per aggiungi e modifica serie
+            //SerieTV[] serie = new SerieTV[10];//istanziamento dell'array di oggetti
+            
 
+            int scelta;//
             int n = 0;//variabile per tenere traccia del numero di serie inserite
+            ELencoSerie elenco = new ELencoSerie();//istanziamento dell'oggetto elenco serie con dimensione 10
+            SerieTV serie_mod = new SerieTV();//istanziamento dell'oggetto per aggiungi e modifica serie
 
             do
             {
@@ -82,6 +95,8 @@ namespace SerieTVmodificato
                 Console.WriteLine("2 - Visualizza serie");
                 Console.WriteLine("3 - modifica serie");
                 Console.WriteLine("4 - elimina serie");
+                Console.WriteLine("5 - elimina serie");
+                Console.WriteLine("6 - elimina serie");
                 Console.WriteLine("0 -USCITA\n");
                 Console.WriteLine("INSERISCI LA SCELTA:");
                 scelta = Convert.ToInt32(Console.ReadLine());
@@ -99,11 +114,11 @@ namespace SerieTVmodificato
                         serie_mod.Voto = Convert.ToInt32(Console.ReadLine());
 
                         //func
-                        AggiungiSerie(serie, ref n, serie_mod);
+                        elenco.AggiungiSerie(serie_mod);
                         break;
 
                     case 2://visualizza serie
-                        Console.WriteLine(VisualizzaSerie(serie, n));
+                        Console.WriteLine(elenco.VisualizzaSerie());
                         break;
 
                     case 3://modifica serie
@@ -133,6 +148,28 @@ namespace SerieTVmodificato
                         //parte eliminazione
                         EliminaSerie(serie, ref n, nome1);
                         break;
+
+                    case 5://elimina serie
+                        //parte ricerca
+                        Console.WriteLine("inserisci il nome della serie che vorrei eliminare");
+                        string nome1 = Console.ReadLine();
+                        int pos1 = ricerca(nome1, serie, n);
+
+                        //parte eliminazione
+                        EliminaSerie(serie, ref n, nome1);
+                        break;
+
+                    case 6://elimina serie
+                        //parte ricerca
+                        Console.WriteLine("inserisci il nome della serie che vorrei eliminare");
+                        string nome1 = Console.ReadLine();
+                        int pos1 = ricerca(nome1, serie, n);
+
+                        //parte eliminazione
+                        EliminaSerie(serie, ref n, nome1);
+                        break;
+
+
                 }
             }
             while (scelta != 0);//uscita con zero
