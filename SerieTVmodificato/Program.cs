@@ -124,8 +124,6 @@ namespace SerieTVmodificato
                     case 3://modifica serie
                         //parte ricerca 
                         Console.WriteLine("inserisci il nome della serie che vorrei modificare");
-                        string imya = Console.ReadLine();
-                        int pos = ricerca(imya, serie, n);
 
                         //parte inserimento dati nuovi
                         Console.WriteLine("inserisci il nome nuovo");
@@ -136,9 +134,11 @@ namespace SerieTVmodificato
                         serie_mod.Voto = Convert.ToInt32(Console.ReadLine());
 
                         //func
-                        ModificaSerie(serie, n, pos, serie_mod);
-                        break;
+                        elenco.ModificaSerie(Console.ReadLine(), serie_mod);   
 
+                        //ModificaSerie(serie, n, pos, serie_mod);
+                        break;
+                        
                     case 4://elimina serie
                         //parte ricerca
                         Console.WriteLine("inserisci il nome della serie che vorrei eliminare");
