@@ -95,8 +95,8 @@ namespace SerieTVmodificato
                 Console.WriteLine("2 - Visualizza serie");
                 Console.WriteLine("3 - modifica serie");
                 Console.WriteLine("4 - elimina serie");
-                Console.WriteLine("5 - elimina serie");
-                Console.WriteLine("6 - elimina serie");
+                Console.WriteLine("5 - mostra serie con voto massimo");
+                Console.WriteLine("6 - mostra media dei voti");
                 Console.WriteLine("0 -USCITA\n");
                 Console.WriteLine("INSERISCI LA SCELTA:");
                 scelta = Convert.ToInt32(Console.ReadLine());
@@ -115,6 +115,7 @@ namespace SerieTVmodificato
 
                         //func
                         elenco.AggiungiSerie(serie_mod);
+                        Console.WriteLine("");
                         break;
 
                     case 2://visualizza serie
@@ -122,10 +123,10 @@ namespace SerieTVmodificato
                         break;
 
                     case 3://modifica serie
-                        //parte ricerca 
-                        Console.WriteLine("inserisci il nome della serie che vorrei modificare");
+                           //parte ricerca 
 
                         //parte inserimento dati nuovi
+                        Console.WriteLine("INSERISCI I DATI NUOVI\n");
                         Console.WriteLine("inserisci il nome nuovo");
                         serie_mod.Nome = Console.ReadLine();
                         Console.WriteLine("inserisci la quantita di episodi nuova");
@@ -134,39 +135,35 @@ namespace SerieTVmodificato
                         serie_mod.Voto = Convert.ToInt32(Console.ReadLine());
 
                         //func
-                        elenco.ModificaSerie(Console.ReadLine(), serie_mod);   
-
-                        //ModificaSerie(serie, n, pos, serie_mod);
+                        Console.WriteLine("inserisci nome della serie da modificare");
+                        string nome_mod = Console.ReadLine();
+                        elenco.ModificaSerie(nome_mod, serie_mod);
+                        Console.WriteLine("inserisci nome della serie da modificare");
                         break;
                         
                     case 4://elimina serie
-                        //parte ricerca
                         Console.WriteLine("inserisci il nome della serie che vorrei eliminare");
-                        string nome1 = Console.ReadLine();
-                        int pos1 = ricerca(nome1, serie, n);
 
                         //parte eliminazione
-                        EliminaSerie(serie, ref n, nome1);
+                        elenco.EliminaSerie(Console.ReadLine());
+                        
+
                         break;
 
-                    case 5://elimina serie
+                    case 5://mostrare serie con voto massimo
                         //parte ricerca
-                        Console.WriteLine("inserisci il nome della serie che vorrei eliminare");
-                        string nome1 = Console.ReadLine();
-                        int pos1 = ricerca(nome1, serie, n);
 
-                        //parte eliminazione
-                        EliminaSerie(serie, ref n, nome1);
+                        int result = elenco.SerieVotoMax();
+                        Console.WriteLine("Voto massimo: " + result);
+
                         break;
 
-                    case 6://elimina serie
+                    case 6://mostrare media dei voti
                         //parte ricerca
-                        Console.WriteLine("inserisci il nome della serie che vorrei eliminare");
-                        string nome1 = Console.ReadLine();
-                        int pos1 = ricerca(nome1, serie, n);
 
-                        //parte eliminazione
-                        EliminaSerie(serie, ref n, nome1);
+                        float media = elenco.MediaVoti();
+                        Console.WriteLine("Media dei voti: " + media);
+
                         break;
 
 
