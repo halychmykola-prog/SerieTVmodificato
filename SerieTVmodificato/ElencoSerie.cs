@@ -41,6 +41,12 @@ namespace SerieTVmodificato
             Dim = 0;
         }
 
+        public ELencoSerie(int dim)
+        {
+            _serie = new SerieTV[10];
+            Dim = dim;
+        }
+
         //METODI
 
         //AGGIUNGI USANDO OGGETTO PRONTO
@@ -102,10 +108,8 @@ namespace SerieTVmodificato
             int pos = RicercaSerie(nome);//con nome cerco la posizione della serie da modificare
             if (pos != -1)
             {
-                //modifica usando oggetto obj passato come parametro gia con i nuovi valori
-                _serie[pos].Nome = obj.Nome;
-                _serie[pos].Episodi = obj.Episodi;
-                _serie[pos].Voto = obj.Voto;
+                //modifica usando oggetto obj passato come parametro
+                _serie[pos] = obj;
             }
         }
 
@@ -160,9 +164,19 @@ namespace SerieTVmodificato
             
         }
 
+        //TO_STRING
+        public override string ToString()
+        {
+            string result = "";
+            for (int i = 0; i < _dim; i++)
+            {
+                result += _serie[i].ToString() + "\n";
+            }
+            return result;
 
 
-    }
+
+        }
 
 
 }
