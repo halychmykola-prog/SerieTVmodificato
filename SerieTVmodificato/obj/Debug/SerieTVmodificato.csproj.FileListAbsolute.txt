@@ -1,0 +1,9 @@
+C:\Users\Nicola\Desktop\SerieTVmodificato-master\SerieTVmodificato-master\SerieTVmodificato\bin\Debug\SerieTVmodificato.exe.config
+C:\Users\Nicola\Desktop\SerieTVmodificato-master\SerieTVmodificato-master\SerieTVmodificato\bin\Debug\SerieTVmodificato.exe
+C:\Users\Nicola\Desktop\SerieTVmodificato-master\SerieTVmodificato-master\SerieTVmodificato\bin\Debug\SerieTVmodificato.pdb
+C:\Users\Nicola\Desktop\SerieTVmodificato-master\SerieTVmodificato-master\SerieTVmodificato\obj\Debug\SerieTVmodificato.csproj.AssemblyReference.cache
+C:\Users\Nicola\Desktop\SerieTVmodificato-master\SerieTVmodificato-master\SerieTVmodificato\obj\Debug\SerieTVmodificato.Form2.resources
+C:\Users\Nicola\Desktop\SerieTVmodificato-master\SerieTVmodificato-master\SerieTVmodificato\obj\Debug\SerieTVmodificato.csproj.GenerateResource.cache
+C:\Users\Nicola\Desktop\SerieTVmodificato-master\SerieTVmodificato-master\SerieTVmodificato\obj\Debug\SerieTVmodificato.csproj.CoreCompileInputs.cache
+C:\Users\Nicola\Desktop\SerieTVmodificato-master\SerieTVmodificato-master\SerieTVmodificato\obj\Debug\SerieTVmodificato.exe
+C:\Users\Nicola\Desktop\SerieTVmodificato-master\SerieTVmodificato-master\SerieTVmodificato\obj\Debug\SerieTVmodificato.pdb

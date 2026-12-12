@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace SerieTVmodificato
 {
@@ -84,7 +85,7 @@ namespace SerieTVmodificato
             
 
             int scelta;//
-            int n = 0;//variabile per tenere traccia del numero di serie inserite
+            //int n = 0;//variabile per tenere traccia del numero di serie inserite
             ELencoSerie elenco = new ELencoSerie();//istanziamento dell'oggetto elenco serie con dimensione 10
             SerieTV serie_mod = new SerieTV();//istanziamento dell'oggetto per aggiungi e modifica serie
 
@@ -97,6 +98,7 @@ namespace SerieTVmodificato
                 Console.WriteLine("4 - elimina serie");
                 Console.WriteLine("5 - mostra serie con voto massimo");
                 Console.WriteLine("6 - mostra media dei voti");
+                Console.WriteLine("7 - interfaccia grafica");
                 Console.WriteLine("0 -USCITA\n");
                 Console.WriteLine("INSERISCI LA SCELTA:");
                 scelta = Convert.ToInt32(Console.ReadLine());
@@ -163,6 +165,13 @@ namespace SerieTVmodificato
 
                         float media = elenco.MediaVoti();
                         Console.WriteLine("Media dei voti: " + media);
+
+                        break;
+
+                    case 7://interfaccia grafica
+
+                        Form2 form = new Form2();
+                        Application.Run(form);
 
                         break;
 

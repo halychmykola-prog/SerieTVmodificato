@@ -26,16 +26,17 @@ namespace SerieTVmodificato
             get { return _dim; }
 
             /* can be better with private set*/
-            set {
-                    if(value >= 0 && value < 10)
-                        _dim = value;
+            set
+            {
+                if (value >= 0 && value <= 10)
+                    _dim = value;
                 else
                     throw new Exception("valore non consentito");
             }
         }
-            
+
         //COSTRUTTORI
-        public ELencoSerie()    
+        public ELencoSerie()
         {
             _serie = new SerieTV[10];
             Dim = 0;
@@ -43,7 +44,7 @@ namespace SerieTVmodificato
 
         public ELencoSerie(int dim)
         {
-            _serie = new SerieTV[10];
+            _serie = new SerieTV[dim];
             Dim = dim;
         }
 
@@ -63,7 +64,7 @@ namespace SerieTVmodificato
             }
         }
 
-        
+
         //RICERCA USANDO NOME
         public int RicercaSerie(string nome)
         {
@@ -81,7 +82,7 @@ namespace SerieTVmodificato
         //RICERCA USANDO PARAMETRI DELL'OGGETTO
         public void AggiungiSerie(string nome, int episodi, int voto)
         {
-            
+
             if (_dim < _serie.Length)
             {
                 _serie[_dim] = new SerieTV(nome, episodi, voto);
@@ -103,18 +104,24 @@ namespace SerieTVmodificato
             return result;
         }
 
-        public void ModificaSerie(string nome, SerieTV obj)
+        public bool ModificaSerie(string nome, SerieTV obj)
         {
+            bool res = false;
             int pos = RicercaSerie(nome);//con nome cerco la posizione della serie da modificare
+
             if (pos != -1)
             {
                 //modifica usando oggetto obj passato come parametro
                 _serie[pos] = obj;
+                res = true;
             }
+            return res; 
+           
         }
 
-        public void EliminaSerie(string nome)
+        public bool EliminaSerie(string nome)
         {
+            bool res = false;
             //ricerca la posizione della serie da eliminare
             int pos = RicercaSerie(nome);
 
@@ -126,7 +133,10 @@ namespace SerieTVmodificato
                     _serie[i] = _serie[i + 1];
                 }
                 _dim--;
+                res = true;
             }
+
+            return res;
         }
 
         //RICERCA DELLA SERIE CON IL VOTO PIU' ALTO
@@ -140,7 +150,7 @@ namespace SerieTVmodificato
                     max = i;
                 }
             }
-            return max;
+            return _serie[max].Voto;
         }
 
         //--------------------CERCO MEDIA-------------------------\\
@@ -161,7 +171,7 @@ namespace SerieTVmodificato
 
             }
 
-            
+
         }
 
         //TO_STRING
@@ -179,4 +189,5 @@ namespace SerieTVmodificato
         }
 
 
+    }
 }
