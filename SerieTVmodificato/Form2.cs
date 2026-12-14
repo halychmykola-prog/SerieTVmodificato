@@ -28,7 +28,6 @@ namespace SerieTVmodificato
             VotoMaxButton.Enabled = false;
             MediaVotiButton.Enabled = false;
 
-
         }
 
 
@@ -66,12 +65,15 @@ namespace SerieTVmodificato
 
         private void ModificaButton_Click(object sender, EventArgs e)
         {
+            string nome_modifica = textBoxMod.Text;
+
+
             SerieTV help = new SerieTV();
             help.Nome = textBoxNome.Text;
             help.Episodi = Convert.ToInt32(textBoxEpisodi.Text);
             help.Voto = Convert.ToInt32(textBoxVoto.Text);
 
-            bool modified = elenco.ModificaSerie(help.Nome, help);
+            bool modified = elenco.ModificaSerie(nome_modifica, help);
 
             if (!modified)
             {
@@ -86,7 +88,7 @@ namespace SerieTVmodificato
 
         private void CancellaButton_Click(object sender, EventArgs e)
         {
-            string nome = textBoxNome.Text;
+            string nome = textBoxCanc.Text;
             bool deleted = elenco.EliminaSerie(nome);
             if (deleted)
             {
